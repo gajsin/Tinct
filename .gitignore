@@ -1,0 +1,7 @@
+# OS & Editor noise
+.DS_Store
+Thumbs.db
+*.log
+.chrome-test/
+.hermes/
+AUDIT_*.md
