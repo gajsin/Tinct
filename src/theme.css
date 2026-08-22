@@ -1,0 +1,39 @@
+/*
+ * Tinct dark theme — full-page smart inversion engine.
+ *
+ * Architecture:
+ *   1. The page root is inverted (invert + hue-rotate). Every colour flips:
+ *      white surfaces go dark, dark text goes light, gradients, image banners,
+ *      icons and shadow-DOM content included.
+ *   2. Raster media and embedded documents are counter-inverted, so photos,
+ *      videos, canvases and iframes keep their original look.
+ *
+ * Safety notes:
+ *   - a filter on the ROOT element does not create a containing block;
+ *     position:fixed/sticky headers stay put.
+ *   - mild brightness/contrast never breaks GPU-composited video.
+ *   - subframes do NOT run the content script (manifest all_frames:false).
+ */
+
+html[data-tinct-theme="dark"] {
+  color-scheme: dark !important;
+
+  /* Light grey page base: inverts to a soft near-black (#11151A-ish). */
+  background-color: #e8e8ea !important;
+
+  /* Tune sliders feed --tinct-b / --tinct-c / --tinct-s from popup. */
+  filter: invert(1) hue-rotate(180deg)
+    brightness(var(--tinct-b, 100%))
+    contrast(var(--tinct-c, 100%))
+    sepia(var(--tinct-s, 0%)) !important;
+}
+
+/* Restore original colours of raster media and embedded documents. */
+html[data-tinct-theme="dark"] img,
+html[data-tinct-theme="dark"] video,
+html[data-tinct-theme="dark"] canvas,
+html[data-tinct-theme="dark"] iframe,
+html[data-tinct-theme="dark"] embed,
+html[data-tinct-theme="dark"] object {
+  filter: invert(1) hue-rotate(180deg) !important;
+}

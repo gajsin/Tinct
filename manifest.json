@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Tinct — Site Appearance & Themes",
+  "version": "1.1.0",
+  "description": "Adaptive visual control for websites. Dark, light or system theme per site or globally.",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Tinct — Visual control"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["src/theme.css"],
+      "js": ["src/content.js"],
+      "run_at": "document_start",
+      "all_frames": false,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

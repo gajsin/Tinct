@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tinct</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <img class="header-logo" src="../icons/logo.svg" alt="Tinct" width="18" height="18">
+        <span class="brand-title">Tinct</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- 1. Apply to (Scope selector) -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-label">Apply to</span>
+        </div>
+        <div class="segmented" id="scope-segmented" data-active="global" role="radiogroup" aria-label="Apply to scope">
+          <div class="segmented-indicator" aria-hidden="true"></div>
+          <button class="segment" id="scope-global" data-scope="global" role="radio" aria-checked="true">
+            <span>All websites</span>
+          </button>
+          <button class="segment" id="scope-sites" data-scope="sites" role="radio" aria-checked="false">
+            <span>Selected websites</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Global Theme (Shown ONLY in 'All websites' mode) -->
+      <section class="section" id="global-theme-section">
+        <div class="section-header">
+          <span class="section-label">Theme</span>
+        </div>
+        <div class="segmented segmented-3" id="theme-segmented" data-active="system" role="radiogroup" aria-label="Theme mode">
+          <div class="segmented-indicator" aria-hidden="true"></div>
+          <button class="segment" id="theme-system" data-mode="system" role="radio" aria-checked="true">
+            <svg class="seg-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2.5" width="12" height="8.5" rx="1.5"/>
+              <path d="M5.5 14h5M8 11v3" stroke-linecap="round"/>
+            </svg>
+            <span>System</span>
+          </button>
+          <button class="segment" id="theme-light" data-mode="light" role="radio" aria-checked="false">
+            <svg class="seg-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="8" r="3.25"/>
+              <path d="M8 1.5v1.5M8 13v1.5M1.5 8h1.5M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke-linecap="round"/>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button class="segment" id="theme-dark" data-mode="dark" role="radio" aria-checked="false">
+            <svg class="seg-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M13.5 9.75A6 6 0 1 1 6.25 2.5 4.75 4.75 0 0 0 13.5 9.75z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Adjustments -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-label">Adjustments</span>
+        </div>
+        <div class="controls-card">
+          <!-- Brightness -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span class="control-name" title="Double click to reset">Brightness</span>
+              <span class="control-val" id="brightness-val" title="Double click to reset">100%</span>
+            </div>
+            <div class="slider-wrapper">
+              <input class="slider" id="brightness" type="range" min="50" max="150" step="1" value="100" aria-label="Brightness" title="Double click to reset">
+            </div>
+          </div>
+          <!-- Contrast -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span class="control-name" title="Double click to reset">Contrast</span>
+              <span class="control-val" id="contrast-val" title="Double click to reset">100%</span>
+            </div>
+            <div class="slider-wrapper">
+              <input class="slider" id="contrast" type="range" min="80" max="130" step="1" value="100" aria-label="Contrast" title="Double click to reset">
+            </div>
+          </div>
+          <!-- Warmth -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span class="control-name" title="Double click to reset">Warmth</span>
+              <span class="control-val" id="sepia-val" title="Double click to reset">0%</span>
+            </div>
+            <div class="slider-wrapper">
+              <input class="slider" id="sepia" type="range" min="0" max="100" step="1" value="0" aria-label="Warmth" title="Double click to reset">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Custom sites (Shown ONLY in 'Selected websites' mode) -->
+      <section class="section" id="sites-collapsible" hidden>
+        <div class="section-header">
+          <span class="section-label">Custom sites</span>
+        </div>
+
+        <!-- Current Tab Quick-Add (Shown ONLY if current tab is NOT in saved sites) -->
+        <div class="current-site-wrapper" id="current-site-wrapper" hidden>
+          <div class="sub-label">Current site</div>
+          <div class="current-site-row">
+            <div class="site-row-left">
+              <div class="favicon-container">
+                <img id="current-tab-fav" src="../icons/icon16.png" alt="" width="13" height="13">
+              </div>
+              <span class="site-row-name" id="current-tab-name"></span>
+            </div>
+            <button type="button" class="btn-action-icon" id="current-tab-add-btn" aria-label="Add current site" title="Add current site">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <path d="M8 3v10M3 8h10"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Sites List Card -->
+        <div class="sites-card" id="sites-card" hidden>
+          <ul id="site-list" class="site-list"></ul>
+        </div>
+        
+        <!-- Input for Adding Domain or URL -->
+        <form id="add-form" class="input-action-group" autocomplete="off">
+          <input id="add-input" class="input-field" type="text" placeholder="Domain or URL…" spellcheck="false">
+          <button type="submit" id="add-btn" class="btn-action-icon" aria-label="Add domain" title="Add domain" disabled>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 8h9M8.5 4l4 4-4 4"/>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- Error message banner -->
+      <div id="error-banner" class="error-banner" hidden>
+        <span id="error-text"></span>
+      </div>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
